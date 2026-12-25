@@ -1,13 +1,16 @@
-"""Vanilla ID lists: a local folder first, then a download that is kept in that folder."""
+"""Vanilla ID lists and recipes: a local folder first, then a download that is kept in that folder."""
 
 import json
 import logging
 import os
 import sys
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx
+
+from .vanilla_recipes import VanillaRecipes
 
 log = logging.getLogger(__name__)
 
@@ -48,8 +51,22 @@ def parse(raw: bytes) -> dict[str, list[str]]:
     return result
 
 
+def parse_recipes(raw: bytes) -> VanillaRecipes:
+    try:
+        return VanillaRecipes(json.loads(raw))
+    except (AttributeError, IndexError, KeyError, TypeError) as exc:
+        raise ValueError(f"not a recipe file ({exc!r})") from exc
+
+
 def load(version: str) -> dict[str, list[str]]:
-    filename = f"{version}_data.json"
+    return _load(version, f"{version}_data.json", parse)
+
+
+def load_recipes(version: str) -> VanillaRecipes:
+    return _load(version, f"{version}_recipes.json", parse_recipes)
+
+
+def _load[T](version: str, filename: str, parse: Callable[[bytes], T]) -> T:
     path = data_dir() / filename
     try:
         return parse(path.read_bytes())

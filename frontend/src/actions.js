@@ -65,8 +65,8 @@ export async function checkProject() {
   }
 }
 
-/** `idsChecked` is false if the check before the export was missing game data. */
-export async function exportPack({ idsChecked = true } = {}) {
+/** `idsChecked` and `recipesChecked` are false if the check before the export was missing game data. */
+export async function exportPack({ idsChecked = true, recipesChecked = true } = {}) {
   try {
     const { files, skipped } = await post('/api/export', JSON.stringify(state.project))
     if (!files.length) {
@@ -86,6 +86,7 @@ export async function exportPack({ idsChecked = true } = {}) {
       parts.push(`Not written yet: ${skipped.map((key) => GENERATOR_LABELS[key] ?? key).join(', ')}.`)
     }
     if (!idsChecked) parts.push('Not all vanilla IDs were checked, because game data is missing or out of date.')
+    if (!recipesChecked) parts.push('Clashes with vanilla recipes were not checked, because game data is missing.')
     toast(parts.join(' '))
   } catch (error) {
     toast(`Export failed. ${error.message}`, { error: true })

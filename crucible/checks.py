@@ -16,6 +16,7 @@ from .generators import recipes as recipe_generator
 from .generators.base import PackContext
 from .generators.common import custom_model, equipment_pieces, full_id, piece_texture
 from .models import Asset, Block, EquipmentSet, Item, Painting, Project, Recipe, Structure
+from .vanilla_recipes import VanillaRecipes
 
 ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 MAX_SPACING = 4096
@@ -43,9 +44,11 @@ class Problem:
 Found = Iterator[tuple[str, str]]  # (level, message)
 
 
-def check_project(project: Project, lists: dict[str, list[str]] | None) -> dict:
+def check_project(
+    project: Project, lists: dict[str, list[str]] | None, recipes: VanillaRecipes | None = None
+) -> dict:
     """`lists` are the vanilla IDs of the project's version, or None if there are none."""
-    checker = _Checker(project, lists or {})
+    checker = _Checker(project, lists or {}, recipes)
     problems = [
         Problem(level, message, category, index)
         for category, check in checker.categories.items()
@@ -67,11 +70,15 @@ def check_project(project: Project, lists: dict[str, list[str]] | None) -> dict:
         "problems": [asdict(problem) for problem in problems],
         "canExport": can_export,
         "idsChecked": all((lists or {}).get(key) for key in CHECKED_LISTS),
+        "recipesChecked": recipes is not None or not project.recipes,
     }
 
 
 class _Checker:
-    def __init__(self, project: Project, lists: dict[str, list[str]]) -> None:
+    def __init__(
+        self, project: Project, lists: dict[str, list[str]], recipes: VanillaRecipes | None
+    ) -> None:
+        self.vanilla_recipes = recipes
         self.project = project
         self.version = project.version
         self.vanilla = {key: set(ids) for key, ids in lists.items() if ids}
@@ -239,6 +246,21 @@ class _Checker:
                               "them works. All custom items count as flint here")
         else:
             self.seen_recipes[signature] = recipe
+        if self.vanilla_recipes:
+            recipe_id = f"{self.project.namespace}:{recipe.id}"
+            clashes = self.vanilla_recipes.clashes(recipe_id, output)
+            # If several recipes fit, Minecraft uses the first one in alphabetical order.
+            stronger = [name for name in clashes if by_name(name) < by_name(recipe_id)]
+            if clashes:
+                first = min(stronger or clashes, key=by_name)
+                others = f" (and {len(clashes) - 1} more)" if len(clashes) > 1 else ""
+                own = any(full_id(ref) in self.own for _, ref in inputs)
+                yield "warning", (
+                    f"The same ingredients also fit the vanilla recipe {first}{others}, "
+                    + (f"and that one wins. To win, this recipe's ID has to come before "
+                       f"{first.partition(':')[2]} in the alphabet" if stronger else "which stops working for them")
+                    + (". All custom items count as flint here" if own else "")
+                )
 
     def painting(self, painting: Painting) -> Found:
         if painting.texture is None:
@@ -295,6 +317,12 @@ def is_structure(data: bytes) -> bool:
     except (OSError, EOFError, zlib.error):
         return False
     return content.startswith(b"\x0a") and all(name in content for name in (b"\x00\x04size", b"\x00\x06blocks"))
+
+
+def by_name(recipe_id: str) -> tuple[str, str]:
+    """Minecraft sorts IDs by their name first, then by their namespace."""
+    namespace, _, name = recipe_id.partition(":")
+    return name, namespace
 
 
 def recipe_signature(output: dict):

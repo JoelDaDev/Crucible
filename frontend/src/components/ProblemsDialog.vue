@@ -43,6 +43,7 @@ const hasErrors = computed(() => groups.value[0]?.level === 'error')
       </section>
     </div>
     <p v-if="!result.idsChecked" class="note">Not all vanilla IDs were checked, because game data is missing or out of date.</p>
+    <p v-if="!result.recipesChecked" class="note">Clashes with vanilla recipes were not checked, because game data is missing.</p>
     <p v-if="!result.canExport" class="note">Fix the errors to export the pack.</p>
     <div class="actions">
       <button type="button" class="btn" @click="emit('close')">Back</button>

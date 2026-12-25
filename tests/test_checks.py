@@ -8,6 +8,7 @@ from crucible import gamedata
 from crucible.checks import check_project
 from crucible.generators import items
 from crucible.models import Project
+from crucible.vanilla_recipes import VanillaRecipes
 
 SHOWCASE = Path(__file__).parent.parent / "examples/showcase/crucible_test.crucible.json"
 LISTS = {
@@ -53,7 +54,7 @@ def test_only_the_intended_warnings_in_the_showcase():
 
 
 def test_an_empty_project_is_fine():
-    assert check() == {"problems": [], "canExport": True, "idsChecked": True}
+    assert check() == {"problems": [], "canExport": True, "idsChecked": True, "recipesChecked": True}
 
 
 def block(**fields):
@@ -186,9 +187,10 @@ def test_route(client, monkeypatch):
     project = {"name": "P", "namespace": "p"} | {"recipes": [entry("r", type="stonecutting", ingredient="stnoe",
                                                                   result="stick")]}
     monkeypatch.setattr(gamedata, "load", lambda version: LISTS)
+    monkeypatch.setattr(gamedata, "load_recipes", unavailable)
     [problem] = client.post("/api/check", json=project).json()["problems"]
     assert problem["level"] == "error"
     monkeypatch.setattr(gamedata, "load", unavailable)
     assert client.post("/api/check", json=project).json() == {
-        "problems": [], "canExport": True, "idsChecked": False}
+        "problems": [], "canExport": True, "idsChecked": False, "recipesChecked": False}
     assert client.post("/api/check", content=json.dumps({"name": ""})).status_code == 422

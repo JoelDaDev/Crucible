@@ -91,8 +91,13 @@ texture that isn't a PNG. Many of them stop a world from loading. Warnings are t
 look unintended, such as an item without a texture. You can export anyway, unless a generator
 can't handle the entry.
 
-Not checked: block states such as `[axis=x]`, conflicts with vanilla recipes, and vanilla IDs and
-tags that the game data has no list for. The app says so if a list is missing.
+A recipe that takes the same items as a vanilla one is also a warning. Tags count as the items in
+them, and custom items as flint (`crucible/vanilla_recipes.py`). If two recipes fit, Minecraft uses
+the one whose name comes first in the alphabet, whatever its namespace.
+
+Not checked: block states such as `[axis=x]`, vanilla recipes that depend on an item's data, such as
+repairing tools, and vanilla IDs and tags that the game data has no list for. The app says so if a
+list is missing.
 
 ## Using an exported pack
 

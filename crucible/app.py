@@ -157,13 +157,17 @@ def _check(body: bytes) -> dict:
     try:
         lists = gamedata.load(project.version)
     except gamedata.GameDataUnavailable:
-        lists = None
-    return check_project(project, lists)
+        return check_project(project, None)
+    try:
+        recipes = gamedata.load_recipes(project.version)
+    except gamedata.GameDataUnavailable:
+        recipes = None
+    return check_project(project, lists, recipes)
 
 
 @app.post("/api/check")
 async def check(request: Request):
-    """Problems to show before exporting. Vanilla IDs are only checked if there is game data."""
+    """Problems to show before exporting. Vanilla IDs and recipes are only checked if there is game data."""
     return await run_in_threadpool(_check, await request.body())
 
 

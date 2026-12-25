@@ -85,7 +85,7 @@ async function runExport({ check = true } = {}) {
   checkResult.value = null
   const result = check ? await checkProject() : null
   if (result?.problems.length) checkResult.value = result
-  else if (result || !check) await exportPack({ idsChecked: result?.idsChecked })
+  else if (result || !check) await exportPack(result ?? {})
   exporting.value = false
 }
 
