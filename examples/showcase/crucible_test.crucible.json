@@ -1,0 +1,914 @@
+{
+  "formatVersion": 2,
+  "name": "Crucible Test",
+  "namespace": "crucible_test",
+  "version": "26.1",
+  "author": "Joel",
+  "description": "Tests every part of Crucible: \"quotes\", accents é and all",
+  "blocks": [
+    {
+      "id": "ruby_ore",
+      "name": "Ruby Ore",
+      "baseBlock": "minecraft:iron_ore",
+      "drop": "crucible_test:ruby",
+      "placeSound": "minecraft:block.deepslate.place",
+      "directional": false,
+      "luminance": 0,
+      "modelType": "block",
+      "textures": {
+        "top": {
+          "filename": "ruby_ore.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACAklEQVR4nG2Tv2sUQRiGnyyn5dnsDAhWajPMFgrCdbdyeHYnCCkUhCuNV9xfkGID2wkpLDxMYXVgk06wMHC46Uw0WuyyFioSrpqdIrkixVnEYjNzF85plo+d+X487/ut9fsb59Ya4rhDUeRYawhDiTtaR2TZBAClIqSUPg5DSeB+ZNkEl8hag7UGrSOMqRPO9vaZj8b+oVIRAIHWEVVVP5zt7TPd2iaOOz5pVRmu7X7kze17pI8fcf3lW6w1VJVBCElQFDlCSKZb25cuSSmJ4w4A3/7O+FoZpkc/ODw7QakIV7ghhLx0iSM4PDvhxgUDaw29NGFnM4HTY5rdNpQ5VSWx1hCUZQ5Aazhg5/SY5z+/cPXFM4oi9+AAbj5dp5cmPnaFgzCUSCkpy5zWcECz26Ys67Ecgyyb+FjKhUJx3CEQQvpqVWU85c+vXnPr03cfu26KIvdyFkVey+jacd9l6g8+HAD4LrWOfBdCSBquqlI11TCUK0CtrcdQKuL9ZsLdK01+3b+z8IEQ0uvqqS8BdXLOR2Pf2ZODP7UTnS1/v9tlPhoThjWs1nBAL01wKikVrfhBiAsrL2d2MwPexk6N5c5O1x8C0PjfzGEofWWngpOxlyYAfnfW+v2Nc61rOAC9NPHb5rQ2xlCWuQftjtZRDRGg2W3TSxOMWXgBWHGks7db83/WsTffLdpCWAAAAABJRU5ErkJggg=="
+        },
+        "bottom": {
+          "filename": "ruby_ore.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACAklEQVR4nG2Tv2sUQRiGnyyn5dnsDAhWajPMFgrCdbdyeHYnCCkUhCuNV9xfkGID2wkpLDxMYXVgk06wMHC46Uw0WuyyFioSrpqdIrkixVnEYjNzF85plo+d+X487/ut9fsb59Ya4rhDUeRYawhDiTtaR2TZBAClIqSUPg5DSeB+ZNkEl8hag7UGrSOMqRPO9vaZj8b+oVIRAIHWEVVVP5zt7TPd2iaOOz5pVRmu7X7kze17pI8fcf3lW6w1VJVBCElQFDlCSKZb25cuSSmJ4w4A3/7O+FoZpkc/ODw7QakIV7ghhLx0iSM4PDvhxgUDaw29NGFnM4HTY5rdNpQ5VSWx1hCUZQ5Aazhg5/SY5z+/cPXFM4oi9+AAbj5dp5cmPnaFgzCUSCkpy5zWcECz26Ys67Ecgyyb+FjKhUJx3CEQQvpqVWU85c+vXnPr03cfu26KIvdyFkVey+jacd9l6g8+HAD4LrWOfBdCSBquqlI11TCUK0CtrcdQKuL9ZsLdK01+3b+z8IEQ0uvqqS8BdXLOR2Pf2ZODP7UTnS1/v9tlPhoThjWs1nBAL01wKikVrfhBiAsrL2d2MwPexk6N5c5O1x8C0PjfzGEofWWngpOxlyYAfnfW+v2Nc61rOAC9NPHb5rQ2xlCWuQftjtZRDRGg2W3TSxOMWXgBWHGks7db83/WsTffLdpCWAAAAABJRU5ErkJggg=="
+        },
+        "north": {
+          "filename": "ruby_ore.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACAklEQVR4nG2Tv2sUQRiGnyyn5dnsDAhWajPMFgrCdbdyeHYnCCkUhCuNV9xfkGID2wkpLDxMYXVgk06wMHC46Uw0WuyyFioSrpqdIrkixVnEYjNzF85plo+d+X487/ut9fsb59Ya4rhDUeRYawhDiTtaR2TZBAClIqSUPg5DSeB+ZNkEl8hag7UGrSOMqRPO9vaZj8b+oVIRAIHWEVVVP5zt7TPd2iaOOz5pVRmu7X7kze17pI8fcf3lW6w1VJVBCElQFDlCSKZb25cuSSmJ4w4A3/7O+FoZpkc/ODw7QakIV7ghhLx0iSM4PDvhxgUDaw29NGFnM4HTY5rdNpQ5VSWx1hCUZQ5Aazhg5/SY5z+/cPXFM4oi9+AAbj5dp5cmPnaFgzCUSCkpy5zWcECz26Ys67Ecgyyb+FjKhUJx3CEQQvpqVWU85c+vXnPr03cfu26KIvdyFkVey+jacd9l6g8+HAD4LrWOfBdCSBquqlI11TCUK0CtrcdQKuL9ZsLdK01+3b+z8IEQ0uvqqS8BdXLOR2Pf2ZODP7UTnS1/v9tlPhoThjWs1nBAL01wKikVrfhBiAsrL2d2MwPexk6N5c5O1x8C0PjfzGEofWWngpOxlyYAfnfW+v2Nc61rOAC9NPHb5rQ2xlCWuQftjtZRDRGg2W3TSxOMWXgBWHGks7db83/WsTffLdpCWAAAAABJRU5ErkJggg=="
+        },
+        "south": {
+          "filename": "ruby_ore.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACAklEQVR4nG2Tv2sUQRiGnyyn5dnsDAhWajPMFgrCdbdyeHYnCCkUhCuNV9xfkGID2wkpLDxMYXVgk06wMHC46Uw0WuyyFioSrpqdIrkixVnEYjNzF85plo+d+X487/ut9fsb59Ya4rhDUeRYawhDiTtaR2TZBAClIqSUPg5DSeB+ZNkEl8hag7UGrSOMqRPO9vaZj8b+oVIRAIHWEVVVP5zt7TPd2iaOOz5pVRmu7X7kze17pI8fcf3lW6w1VJVBCElQFDlCSKZb25cuSSmJ4w4A3/7O+FoZpkc/ODw7QakIV7ghhLx0iSM4PDvhxgUDaw29NGFnM4HTY5rdNpQ5VSWx1hCUZQ5Aazhg5/SY5z+/cPXFM4oi9+AAbj5dp5cmPnaFgzCUSCkpy5zWcECz26Ys67Ecgyyb+FjKhUJx3CEQQvpqVWU85c+vXnPr03cfu26KIvdyFkVey+jacd9l6g8+HAD4LrWOfBdCSBquqlI11TCUK0CtrcdQKuL9ZsLdK01+3b+z8IEQ0uvqqS8BdXLOR2Pf2ZODP7UTnS1/v9tlPhoThjWs1nBAL01wKikVrfhBiAsrL2d2MwPexk6N5c5O1x8C0PjfzGEofWWngpOxlyYAfnfW+v2Nc61rOAC9NPHb5rQ2xlCWuQftjtZRDRGg2W3TSxOMWXgBWHGks7db83/WsTffLdpCWAAAAABJRU5ErkJggg=="
+        },
+        "east": {
+          "filename": "ruby_ore.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACAklEQVR4nG2Tv2sUQRiGnyyn5dnsDAhWajPMFgrCdbdyeHYnCCkUhCuNV9xfkGID2wkpLDxMYXVgk06wMHC46Uw0WuyyFioSrpqdIrkixVnEYjNzF85plo+d+X487/ut9fsb59Ya4rhDUeRYawhDiTtaR2TZBAClIqSUPg5DSeB+ZNkEl8hag7UGrSOMqRPO9vaZj8b+oVIRAIHWEVVVP5zt7TPd2iaOOz5pVRmu7X7kze17pI8fcf3lW6w1VJVBCElQFDlCSKZb25cuSSmJ4w4A3/7O+FoZpkc/ODw7QakIV7ghhLx0iSM4PDvhxgUDaw29NGFnM4HTY5rdNpQ5VSWx1hCUZQ5Aazhg5/SY5z+/cPXFM4oi9+AAbj5dp5cmPnaFgzCUSCkpy5zWcECz26Ys67Ecgyyb+FjKhUJx3CEQQvpqVWU85c+vXnPr03cfu26KIvdyFkVey+jacd9l6g8+HAD4LrWOfBdCSBquqlI11TCUK0CtrcdQKuL9ZsLdK01+3b+z8IEQ0uvqqS8BdXLOR2Pf2ZODP7UTnS1/v9tlPhoThjWs1nBAL01wKikVrfhBiAsrL2d2MwPexk6N5c5O1x8C0PjfzGEofWWngpOxlyYAfnfW+v2Nc61rOAC9NPHb5rQ2xlCWuQftjtZRDRGg2W3TSxOMWXgBWHGks7db83/WsTffLdpCWAAAAABJRU5ErkJggg=="
+        },
+        "west": {
+          "filename": "ruby_ore.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACAklEQVR4nG2Tv2sUQRiGnyyn5dnsDAhWajPMFgrCdbdyeHYnCCkUhCuNV9xfkGID2wkpLDxMYXVgk06wMHC46Uw0WuyyFioSrpqdIrkixVnEYjNzF85plo+d+X487/ut9fsb59Ya4rhDUeRYawhDiTtaR2TZBAClIqSUPg5DSeB+ZNkEl8hag7UGrSOMqRPO9vaZj8b+oVIRAIHWEVVVP5zt7TPd2iaOOz5pVRmu7X7kze17pI8fcf3lW6w1VJVBCElQFDlCSKZb25cuSSmJ4w4A3/7O+FoZpkc/ODw7QakIV7ghhLx0iSM4PDvhxgUDaw29NGFnM4HTY5rdNpQ5VSWx1hCUZQ5Aazhg5/SY5z+/cPXFM4oi9+AAbj5dp5cmPnaFgzCUSCkpy5zWcECz26Ys67Ecgyyb+FjKhUJx3CEQQvpqVWU85c+vXnPr03cfu26KIvdyFkVey+jacd9l6g8+HAD4LrWOfBdCSBquqlI11TCUK0CtrcdQKuL9ZsLdK01+3b+z8IEQ0uvqqS8BdXLOR2Pf2ZODP7UTnS1/v9tlPhoThjWs1nBAL01wKikVrfhBiAsrL2d2MwPexk6N5c5O1x8C0PjfzGEofWWngpOxlyYAfnfW+v2Nc61rOAC9NPHb5rQ2xlCWuQftjtZRDRGg2W3TSxOMWXgBWHGks7db83/WsTffLdpCWAAAAABJRU5ErkJggg=="
+        }
+      },
+      "texture": null,
+      "model": null
+    },
+    {
+      "id": "ruby_block",
+      "name": "Block of Ruby",
+      "baseBlock": "",
+      "drop": "",
+      "placeSound": "",
+      "directional": false,
+      "luminance": 0,
+      "modelType": "block",
+      "textures": {
+        "top": {
+          "filename": "ruby_block.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGPM41b6z0ABYGFgYGBoCfQjS3PN+k0QAxgYGBienLsBlzj7+hWcbSwqhqLp7OtXKGJM6JIwTTBFmp3FGAYi81EMQJY8+/oVQ8y8TobPK7cyxMzrxGkIVhcga2ZgYEAxBIZhLmRBNgDZ2TDNuABWF+DTDHMFzBIYzUSMZmRDNDuLcbvgenkvA2+4N04DeMO9Ga6X96KIwcMAHoBJ5Qwx8zrhNiJrXpJUjmEo3AXIiWNJUjmKa9A1I6cTjEDE5iWYZphGrAkJOW6RXYPuZ2TNBF2ArhjZcJgcI6XZGQCAUoJquLPNNQAAAABJRU5ErkJggg=="
+        },
+        "bottom": null,
+        "north": null,
+        "south": null,
+        "east": null,
+        "west": null
+      },
+      "texture": null,
+      "model": null
+    },
+    {
+      "id": "ruby_lantern",
+      "name": "Ruby Lantern",
+      "baseBlock": "minecraft:glass",
+      "drop": "",
+      "placeSound": "minecraft:block.lantern.place",
+      "directional": false,
+      "luminance": 15,
+      "modelType": "block",
+      "textures": {
+        "top": {
+          "filename": "ruby_lantern_end.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR4nGP00uf6z0ABYGFgYGBw0OaAC9gb88DZB89+YbA35mE4ePYLiiaY2IGrPyAGIANkxciG4RJjQha0N+ZBYcMMQ3cVhhfwuQDmDXSb7Y15sHuBgYGB4clGAYalG2E8BFvG/wOGWrgB6IGVIa+GonDGw1twV8BcdeDqD0gYIDsdW8Bh8yKMZsKnGJdmZEuYkCXQ2dgAcsAyMEDDAN1vSzdC/EzIELgB6M6U8cdUiG47RiCi24CNjxyAKIGI7m/0kMaXvDGiEZtrsCVlmBgjpdkZAC10eSIKHHICAAAAAElFTkSuQmCC"
+        },
+        "bottom": {
+          "filename": "ruby_lantern_end.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR4nGP00uf6z0ABYGFgYGBw0OaAC9gb88DZB89+YbA35mE4ePYLiiaY2IGrPyAGIANkxciG4RJjQha0N+ZBYcMMQ3cVhhfwuQDmDXSb7Y15sHuBgYGB4clGAYalG2E8BFvG/wOGWrgB6IGVIa+GonDGw1twV8BcdeDqD0gYIDsdW8Bh8yKMZsKnGJdmZEuYkCXQ2dgAcsAyMEDDAN1vSzdC/EzIELgB6M6U8cdUiG47RiCi24CNjxyAKIGI7m/0kMaXvDGiEZtrsCVlmBgjpdkZAC10eSIKHHICAAAAAElFTkSuQmCC"
+        },
+        "north": {
+          "filename": "ruby_lantern_side.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAw0lEQVR4nI1TsQ2DMBA8UIoIiTmQSMEKqSlYI9SZIhILJGtkApbAUuZIQ0cKZPt4/nGusfDfn+94fdY2xQID18sZADBOs0XBiYkpIYlxmlcBAOhvNcqqw/fzDufz5XY1ACirDsP9ER34Sz4lvLAagUmaCH97jkeeauaabN45sKDHc7rA1okLd77ZjGC/FIW1CEGAxyRfOvqpqgMN7I7F8yOiVVMjcEYtK/MYmylIe1pTdLFOKGubYkktk4WwTNa6/rPOP6D4YTsoLpD4AAAAAElFTkSuQmCC"
+        },
+        "south": {
+          "filename": "ruby_lantern_side.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAw0lEQVR4nI1TsQ2DMBA8UIoIiTmQSMEKqSlYI9SZIhILJGtkApbAUuZIQ0cKZPt4/nGusfDfn+94fdY2xQID18sZADBOs0XBiYkpIYlxmlcBAOhvNcqqw/fzDufz5XY1ACirDsP9ER34Sz4lvLAagUmaCH97jkeeauaabN45sKDHc7rA1okLd77ZjGC/FIW1CEGAxyRfOvqpqgMN7I7F8yOiVVMjcEYtK/MYmylIe1pTdLFOKGubYkktk4WwTNa6/rPOP6D4YTsoLpD4AAAAAElFTkSuQmCC"
+        },
+        "east": {
+          "filename": "ruby_lantern_side.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAw0lEQVR4nI1TsQ2DMBA8UIoIiTmQSMEKqSlYI9SZIhILJGtkApbAUuZIQ0cKZPt4/nGusfDfn+94fdY2xQID18sZADBOs0XBiYkpIYlxmlcBAOhvNcqqw/fzDufz5XY1ACirDsP9ER34Sz4lvLAagUmaCH97jkeeauaabN45sKDHc7rA1okLd77ZjGC/FIW1CEGAxyRfOvqpqgMN7I7F8yOiVVMjcEYtK/MYmylIe1pTdLFOKGubYkktk4WwTNa6/rPOP6D4YTsoLpD4AAAAAElFTkSuQmCC"
+        },
+        "west": {
+          "filename": "ruby_lantern_side.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAw0lEQVR4nI1TsQ2DMBA8UIoIiTmQSMEKqSlYI9SZIhILJGtkApbAUuZIQ0cKZPt4/nGusfDfn+94fdY2xQID18sZADBOs0XBiYkpIYlxmlcBAOhvNcqqw/fzDufz5XY1ACirDsP9ER34Sz4lvLAagUmaCH97jkeeauaabN45sKDHc7rA1okLd77ZjGC/FIW1CEGAxyRfOvqpqgMN7I7F8yOiVVMjcEYtK/MYmylIe1pTdLFOKGubYkktk4WwTNa6/rPOP6D4YTsoLpD4AAAAAElFTkSuQmCC"
+        }
+      },
+      "texture": null,
+      "model": null
+    },
+    {
+      "id": "compass_block",
+      "name": "Compass Block",
+      "baseBlock": "minecraft:smooth_stone",
+      "drop": "",
+      "placeSound": "",
+      "directional": true,
+      "luminance": 7,
+      "modelType": "block",
+      "textures": {
+        "top": {
+          "filename": "compass_top.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVElEQVR4nGOUlpb/z0ABYGFgYGDIzy8lS/PEid0QA2CgtDSbKI3d3VPhbCayrEYCKC5ANhnZRejiyIBiF4waMBgMYMEniS/+ae8C9HyByzWMlGZnAKMSEif/6T7XAAAAAElFTkSuQmCC"
+        },
+        "bottom": {
+          "filename": "compass_bottom.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWUlEQVR4nGOUlpb/z0ABYGFgYGAwMDAmS/OFC2chBsDAli1r8Wrw8QnGEGMiy2okwIJNEJtNDAwIFyLL08YFuMJiNAzoEQa4/I4P0CYMGBgwwwGX6xgpzc4AeZ8amHUks0AAAAAASUVORK5CYII="
+        },
+        "north": {
+          "filename": "compass_north.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nGOUlpb/z0ABYGFgYGCYwS1NluaMr08ZmJAFfG4eZfC5eRSnBmzyTDjUEg2wGkDIJVR1AQs2wS3q1nCXIPPp5wJcLqGJC4gyYIu6Nc5woG4Y4AttXPK0iwX0kMflOkZKszMAIfAfu2/S4HkAAAAASUVORK5CYII="
+        },
+        "south": {
+          "filename": "compass_south.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZElEQVR4nGOUlpb/z0ABYGFgYGAQCZlGluY3a7IgBqCDCxO88Go0KNgGZzORZTUSQHEBzGZkGwgB6roAZjOuMMDmMuq6AJ9NDAzYw4g2sYAL0D4MSIl/2rgAGaCHBy7XMVKanQGG9hvZ0dKAZAAAAABJRU5ErkJggg=="
+        },
+        "east": {
+          "filename": "compass_east.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR4nGOUlpb/z0ABYGFgYGBQKFEjS/ODnlsQA2DgSMEuojTaTHCDs5nIshoJsGATRLaBEKCNC3CFBTaXjbQwgAHapQNS/E4bFyAD9HDA5TpGSrMzAC0dFQ2tZ/y/AAAAAElFTkSuQmCC"
+        },
+        "west": {
+          "filename": "compass_west.png",
+          "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZElEQVR4nGOUlpb/z0ABYGFgYGBYV0SeGUF9jAxMyAJmRQ8ZzIoe4tSATZ4Jh1qiwSA3gFCYUMUFLLhsZmBgYDjVJ4/Cp58LYDaj87G5hLouQLeZkMuo7wJkgO5fXK5jpDQ7AwBMAx31/kw8+AAAAABJRU5ErkJggg=="
+        }
+      },
+      "texture": null,
+      "model": null
+    },
+    {
+      "id": "ruby_crate",
+      "name": "Ruby Crate",
+      "baseBlock": "minecraft:oak_planks",
+      "drop": "crucible_test:ruby_boots",
+      "placeSound": "minecraft:block.wood.place",
+      "directional": true,
+      "luminance": 0,
+      "modelType": "custom",
+      "textures": {
+        "top": null,
+        "bottom": null,
+        "north": null,
+        "south": null,
+        "east": null,
+        "west": null
+      },
+      "texture": {
+        "filename": "ruby_crate.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAw0lEQVR4nK2SMQ7CMAxFX6NsIIYyVogKIUY4AAMj4hSsTJynZ+vUDl17hTI5ci2nQgIvdhz/n5+fFO/VYULF+r4BoK5KumFMWfekBogAr/0JgKZv08YSWKIbRgJOaLAQColeJwVN33o8LolWUVclxfW4nTzwtxFv593sNKntlXKqZh54QBm25kod9LBHYt23pgbb9J5Kk9j8u4nPxyUrUZ+U8yBayRZkr2eJggx55mkyTx38wwP9kax8W3u9kAMvydZEH3xNix10vJSHAAAAAElFTkSuQmCC"
+      },
+      "model": {
+        "filename": "ruby_crate.json",
+        "data": "ewogICJ0ZXh0dXJlcyI6IHsKICAgICIwIjogInRleHR1cmUiLAogICAgInBhcnRpY2xlIjogIiMwIgogIH0sCiAgImVsZW1lbnRzIjogWwogICAgewogICAgICAiZnJvbSI6IFsKICAgICAgICAwLAogICAgICAgIDAsCiAgICAgICAgMAogICAgICBdLAogICAgICAidG8iOiBbCiAgICAgICAgMTYsCiAgICAgICAgMTYsCiAgICAgICAgMTYKICAgICAgXSwKICAgICAgImZhY2VzIjogewogICAgICAgICJub3J0aCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMTYsCiAgICAgICAgICAgIDE2CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAic291dGgiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDE2LAogICAgICAgICAgICAxNgogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgImVhc3QiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDE2LAogICAgICAgICAgICAxNgogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgIndlc3QiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDE2LAogICAgICAgICAgICAxNgogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgInVwIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICAxNiwKICAgICAgICAgICAgMTYKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJkb3duIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICAxNiwKICAgICAgICAgICAgMTYKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9CiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogWwogICAgICAgIC0wLjUsCiAgICAgICAgLTAuNSwKICAgICAgICAtMC41CiAgICAgIF0sCiAgICAgICJ0byI6IFsKICAgICAgICAyLjUsCiAgICAgICAgMTYuNSwKICAgICAgICAyLjUKICAgICAgXSwKICAgICAgImZhY2VzIjogewogICAgICAgICJub3J0aCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgInNvdXRoIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAiZWFzdCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgIndlc3QiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJ1cCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgImRvd24iOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9CiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogWwogICAgICAgIC0wLjUsCiAgICAgICAgLTAuNSwKICAgICAgICAxMy41CiAgICAgIF0sCiAgICAgICJ0byI6IFsKICAgICAgICAyLjUsCiAgICAgICAgMTYuNSwKICAgICAgICAxNi41CiAgICAgIF0sCiAgICAgICJmYWNlcyI6IHsKICAgICAgICAibm9ydGgiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJzb3V0aCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgImVhc3QiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJ3ZXN0IjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAidXAiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJkb3duIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfQogICAgICB9CiAgICB9LAogICAgewogICAgICAiZnJvbSI6IFsKICAgICAgICAxMy41LAogICAgICAgIC0wLjUsCiAgICAgICAgLTAuNQogICAgICBdLAogICAgICAidG8iOiBbCiAgICAgICAgMTYuNSwKICAgICAgICAxNi41LAogICAgICAgIDIuNQogICAgICBdLAogICAgICAiZmFjZXMiOiB7CiAgICAgICAgIm5vcnRoIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAic291dGgiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJlYXN0IjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAid2VzdCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgInVwIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAiZG93biI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiBbCiAgICAgICAgMTMuNSwKICAgICAgICAtMC41LAogICAgICAgIDEzLjUKICAgICAgXSwKICAgICAgInRvIjogWwogICAgICAgIDE2LjUsCiAgICAgICAgMTYuNSwKICAgICAgICAxNi41CiAgICAgIF0sCiAgICAgICJmYWNlcyI6IHsKICAgICAgICAibm9ydGgiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJzb3V0aCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgNCwKICAgICAgICAgICAgNAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgImVhc3QiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJ3ZXN0IjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAidXAiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDQsCiAgICAgICAgICAgIDQKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJkb3duIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA0LAogICAgICAgICAgICA0CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfQogICAgICB9CiAgICB9CiAgXSwKICAiZGlzcGxheSI6IHsKICAgICJndWkiOiB7CiAgICAgICJyb3RhdGlvbiI6IFsKICAgICAgICAzMCwKICAgICAgICAyMjUsCiAgICAgICAgMAogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC41NSwKICAgICAgICAwLjU1LAogICAgICAgIDAuNTUKICAgICAgXQogICAgfSwKICAgICJncm91bmQiOiB7CiAgICAgICJ0cmFuc2xhdGlvbiI6IFsKICAgICAgICAwLAogICAgICAgIDMsCiAgICAgICAgMAogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC4yNSwKICAgICAgICAwLjI1LAogICAgICAgIDAuMjUKICAgICAgXQogICAgfSwKICAgICJmaXhlZCI6IHsKICAgICAgInNjYWxlIjogWwogICAgICAgIDAuNSwKICAgICAgICAwLjUsCiAgICAgICAgMC41CiAgICAgIF0KICAgIH0sCiAgICAidGhpcmRwZXJzb25fcmlnaHRoYW5kIjogewogICAgICAicm90YXRpb24iOiBbCiAgICAgICAgNzUsCiAgICAgICAgNDUsCiAgICAgICAgMAogICAgICBdLAogICAgICAidHJhbnNsYXRpb24iOiBbCiAgICAgICAgMCwKICAgICAgICAyLjUsCiAgICAgICAgMAogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC4zNzUsCiAgICAgICAgMC4zNzUsCiAgICAgICAgMC4zNzUKICAgICAgXQogICAgfSwKICAgICJmaXJzdHBlcnNvbl9yaWdodGhhbmQiOiB7CiAgICAgICJyb3RhdGlvbiI6IFsKICAgICAgICAwLAogICAgICAgIDQ1LAogICAgICAgIDAKICAgICAgXSwKICAgICAgInNjYWxlIjogWwogICAgICAgIDAuNCwKICAgICAgICAwLjQsCiAgICAgICAgMC40CiAgICAgIF0KICAgIH0KICB9Cn0K"
+      }
+    },
+    {
+      "id": "mystery_block",
+      "name": "Mystery Block (no texture)",
+      "baseBlock": "minecraft:bookshelf",
+      "drop": "minecraft:diamond",
+      "placeSound": "",
+      "directional": false,
+      "luminance": 0,
+      "modelType": "block",
+      "textures": {
+        "top": null,
+        "bottom": null,
+        "north": null,
+        "south": null,
+        "east": null,
+        "west": null
+      },
+      "texture": null,
+      "model": null
+    }
+  ],
+  "items": [
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "modelType": "generated",
+      "texture": {
+        "filename": "ruby.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvElEQVR4nGNgGAWMuCRs2UT+YxM//OsNih4WXJrT+OUYjEXFGGSMNODiG3ceYmD4yPAf2RAMA7Bp5g33ZmBgYGDwZ2BgMD53gyH9zhm4IVhdwMDAwHD29SsGhnMMDDJGGgyfV25lYGBgYHhy7gaGOqwGnP72AcJ4zcDAcA7NUEIGQJ3235CVD0WTsagYw+lvHxjO//6EEpB4Y8GQlY/BlEsA7ip0zTi9gOwShm8QPjbNRAFbNpH/uNLEMAEAHrFObFQ2dckAAAAASUVORK5CYII="
+      },
+      "model": null,
+      "maxStackSize": 64,
+      "rarity": "rare",
+      "durability": 0,
+      "isFood": false,
+      "nutrition": 4,
+      "saturation": 1.2,
+      "canAlwaysEat": false
+    },
+    {
+      "id": "ruby_dust",
+      "name": "Ruby Dust",
+      "modelType": "generated",
+      "texture": {
+        "filename": "ruby_dust.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAm0lEQVR4nGNgGAWjgAhwTcvjPz55JlwSi0WN/l/T8vgvY6QBN+RTTAGGYVgNyONW+s/AwMAgY6SBYiDfkgmMBA2wZRP5b8olwGAsKsbAwMDA8OTcDYazr1+hGIzsLQwDDFn54Own524wyBhpwA0z5RJgyONW+p9+5wxcDYaTYK6AGWTKJcDAwMDAcPrbB4bzvz8xHP71BquegQMAPrct4Rsof1YAAAAASUVORK5CYII="
+      },
+      "model": null,
+      "maxStackSize": 64,
+      "rarity": "uncommon",
+      "durability": 0,
+      "isFood": false,
+      "nutrition": 4,
+      "saturation": 1.2,
+      "canAlwaysEat": false
+    },
+    {
+      "id": "ruby_coin",
+      "name": "Joel's \"Lucky\" Coin №7",
+      "modelType": "generated",
+      "texture": {
+        "filename": "ruby_coin.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/ElEQVR4nN2SP2vCUBTFf5UOQezWOElG/2UQEkfBjOLg5Cb4UVpwLHTrJ6j4AezQuRlbtdBBxdVJ1CFoeXQoXIdq0JgHXdszvXvuOedeHhf+PC50jXopKXH884c68VzqzLftawplK+Sucg3eeg/wuJZoyJn59d6SjV+RrunIpFiTSbEmXdORjV8RWdzJ8XaJaIBnGxTKFv2mwjXTZJw8GSePa6bpNxXb2ROebaANAJgO59oNo73YPwAYqABWwPtPPVotGaiAbESnDTgJObxjcBbwMv4CoNVJAdC7Cfb1NwD+6DPUgOYO6qWkeLZB1U2F3MH4qzvYi+R40j/GDl/qYO5e+kaBAAAAAElFTkSuQmCC"
+      },
+      "model": null,
+      "maxStackSize": 16,
+      "rarity": "epic",
+      "durability": 0,
+      "isFood": false,
+      "nutrition": 4,
+      "saturation": 1.2,
+      "canAlwaysEat": false
+    },
+    {
+      "id": "ruby_wand",
+      "name": "Ruby Wand",
+      "modelType": "handheld",
+      "texture": {
+        "filename": "ruby_wand.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsklEQVR4nGNgGGjASIpiWzaR/zD24V9vSNLLYMsm8v+alsf//5t3//8UU/AfZhgTsZpnqpgwyBhpMHxeuZXhybkbcDkWYl1w9vUrBoZzSGwoIOgPL32u/wLcIgyPz3xjSOOXY2BgYGCY9fERPAzwGhBlJfdfQUKI4cLdWwyfr3MxMDBgBh5OA5A1b7v4Dac6rIFIrGasBpCiGcMAUjWjGECOZhTgpc/130uf6z9hlYMNAAApM1Xd9Jh9+AAAAABJRU5ErkJggg=="
+      },
+      "model": null,
+      "maxStackSize": 64,
+      "rarity": "rare",
+      "durability": 200,
+      "isFood": false,
+      "nutrition": 4,
+      "saturation": 1.2,
+      "canAlwaysEat": false
+    },
+    {
+      "id": "ruby_hammer",
+      "name": "Ruby Hammer",
+      "modelType": "custom",
+      "texture": {
+        "filename": "ruby_hammer.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABfElEQVR4nI1SsWqDUBQ9BqdkSR8oQjJIcMhQKOSRNbhlzA906geEflbXTMVNspbn0MnB4Q0KokVKh06FdDDnVqGUXnjgxXvPPefc6xxnqwv+iNuHELbqEC4UUlMg1pHkturgHGery3Y6l4bDfocyy2HaBi+f73i7+0IYKNi6Q6wjqSPI5Leppm2gPV/ycKEAAKkpYKuuB6g7pKaAy6mMU3KG9nyYtgGAH8qBEhm27nMAPYMyy+URjAxs1fUNVxZhoARMAABguVmDYMvNWhgwUlPIdOYCwOIhCJmQbqyjkYn8dv6zRq4vNcXIizBQcLfTueg1bYPDfjcy8vlaSP30Y2QiJRCIzdrzxxOH66x7c11SJYhJehYmaWDaBnY+njjUb6sOzsf944XO00BKAYCnm1dZJRu5AQCYlFkujWymFP4j9WGIB9w532G/+5HTNrL/MFByyrGOhJE7NG+5WaPMcmjPxyk5jyaRBc3jiY8ukZTpB32QM76aKTexUPgG5kD9V8CYoVwAAAAASUVORK5CYII="
+      },
+      "model": {
+        "filename": "ruby_hammer.json",
+        "data": "ewogICJ0ZXh0dXJlcyI6IHsKICAgICIwIjogInRleHR1cmUiLAogICAgInBhcnRpY2xlIjogIiMwIgogIH0sCiAgImVsZW1lbnRzIjogWwogICAgewogICAgICAiZnJvbSI6IFsKICAgICAgICA3LAogICAgICAgIDAsCiAgICAgICAgNwogICAgICBdLAogICAgICAidG8iOiBbCiAgICAgICAgOSwKICAgICAgICAxMSwKICAgICAgICA5CiAgICAgIF0sCiAgICAgICJmYWNlcyI6IHsKICAgICAgICAibm9ydGgiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDgsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDEwLAogICAgICAgICAgICAxMQogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgInNvdXRoIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICA4LAogICAgICAgICAgICAwLAogICAgICAgICAgICAxMCwKICAgICAgICAgICAgMTEKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJlYXN0IjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICA4LAogICAgICAgICAgICAwLAogICAgICAgICAgICAxMCwKICAgICAgICAgICAgMTEKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJ3ZXN0IjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICA4LAogICAgICAgICAgICAwLAogICAgICAgICAgICAxMCwKICAgICAgICAgICAgMTEKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJ1cCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgOCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMTAsCiAgICAgICAgICAgIDExCiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAiZG93biI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgOCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMTAsCiAgICAgICAgICAgIDExCiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfQogICAgICB9CiAgICB9LAogICAgewogICAgICAiZnJvbSI6IFsKICAgICAgICAzLAogICAgICAgIDEwLAogICAgICAgIDUuNQogICAgICBdLAogICAgICAidG8iOiBbCiAgICAgICAgMTMsCiAgICAgICAgMTUsCiAgICAgICAgMTAuNQogICAgICBdLAogICAgICAiZmFjZXMiOiB7CiAgICAgICAgIm5vcnRoIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA4LAogICAgICAgICAgICA4CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAic291dGgiOiB7CiAgICAgICAgICAidXYiOiBbCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDAsCiAgICAgICAgICAgIDgsCiAgICAgICAgICAgIDgKICAgICAgICAgIF0sCiAgICAgICAgICAidGV4dHVyZSI6ICIjMCIKICAgICAgICB9LAogICAgICAgICJlYXN0IjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA4LAogICAgICAgICAgICA4CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAid2VzdCI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgOCwKICAgICAgICAgICAgOAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0sCiAgICAgICAgInVwIjogewogICAgICAgICAgInV2IjogWwogICAgICAgICAgICAwLAogICAgICAgICAgICAwLAogICAgICAgICAgICA4LAogICAgICAgICAgICA4CiAgICAgICAgICBdLAogICAgICAgICAgInRleHR1cmUiOiAiIzAiCiAgICAgICAgfSwKICAgICAgICAiZG93biI6IHsKICAgICAgICAgICJ1diI6IFsKICAgICAgICAgICAgMCwKICAgICAgICAgICAgMCwKICAgICAgICAgICAgOCwKICAgICAgICAgICAgOAogICAgICAgICAgXSwKICAgICAgICAgICJ0ZXh0dXJlIjogIiMwIgogICAgICAgIH0KICAgICAgfQogICAgfQogIF0sCiAgImRpc3BsYXkiOiB7CiAgICAiZ3VpIjogewogICAgICAicm90YXRpb24iOiBbCiAgICAgICAgMzAsCiAgICAgICAgNDUsCiAgICAgICAgLTMwCiAgICAgIF0sCiAgICAgICJ0cmFuc2xhdGlvbiI6IFsKICAgICAgICAwLAogICAgICAgIDAsCiAgICAgICAgMAogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC45NSwKICAgICAgICAwLjk1LAogICAgICAgIDAuOTUKICAgICAgXQogICAgfSwKICAgICJncm91bmQiOiB7CiAgICAgICJ0cmFuc2xhdGlvbiI6IFsKICAgICAgICAwLAogICAgICAgIDMsCiAgICAgICAgMAogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC41LAogICAgICAgIDAuNSwKICAgICAgICAwLjUKICAgICAgXQogICAgfSwKICAgICJmaXhlZCI6IHsKICAgICAgInJvdGF0aW9uIjogWwogICAgICAgIDAsCiAgICAgICAgMTgwLAogICAgICAgIDAKICAgICAgXSwKICAgICAgInNjYWxlIjogWwogICAgICAgIDAuOSwKICAgICAgICAwLjksCiAgICAgICAgMC45CiAgICAgIF0KICAgIH0sCiAgICAidGhpcmRwZXJzb25fcmlnaHRoYW5kIjogewogICAgICAicm90YXRpb24iOiBbCiAgICAgICAgMCwKICAgICAgICA5MCwKICAgICAgICAwCiAgICAgIF0sCiAgICAgICJ0cmFuc2xhdGlvbiI6IFsKICAgICAgICAwLAogICAgICAgIDQsCiAgICAgICAgMQogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC44NSwKICAgICAgICAwLjg1LAogICAgICAgIDAuODUKICAgICAgXQogICAgfSwKICAgICJmaXJzdHBlcnNvbl9yaWdodGhhbmQiOiB7CiAgICAgICJyb3RhdGlvbiI6IFsKICAgICAgICAwLAogICAgICAgIDkwLAogICAgICAgIDE1CiAgICAgIF0sCiAgICAgICJ0cmFuc2xhdGlvbiI6IFsKICAgICAgICAxLAogICAgICAgIDMsCiAgICAgICAgMQogICAgICBdLAogICAgICAic2NhbGUiOiBbCiAgICAgICAgMC43LAogICAgICAgIDAuNywKICAgICAgICAwLjcKICAgICAgXQogICAgfQogIH0KfQo="
+      },
+      "maxStackSize": 1,
+      "rarity": "epic",
+      "durability": 500,
+      "isFood": false,
+      "nutrition": 4,
+      "saturation": 1.2,
+      "canAlwaysEat": false
+    },
+    {
+      "id": "ruby_apple",
+      "name": "Ruby Apple",
+      "modelType": "generated",
+      "texture": {
+        "filename": "ruby_apple.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0klEQVR4nGNgoAeIspL7j0uOiRjNT0NlGHIOeWE1hKABMHD57Aes4ozYBG3ZRFBskzXhYnh85hucf/jXG7g+DANs2UT+z1QxYWBgYGCQMdJgeHLuBsPZ168YjEXF4GrS75yBG8KCy8mancUQQxgYGBjOocql8csxHH79hoGBgUAYfF65leHJuRsoYmdfv2I4/e0DnI/TAGyasQGcBmDTfPb1K+IMwKYQJnb62weG878/wcUxAvHwrzeMDB8Z/qehicP8ff73J/zRCAPoaQHFguEFANt+UxDuT2q3AAAAAElFTkSuQmCC"
+      },
+      "model": null,
+      "maxStackSize": 64,
+      "rarity": "rare",
+      "durability": 0,
+      "isFood": true,
+      "nutrition": 8,
+      "saturation": 9.6,
+      "canAlwaysEat": true
+    },
+    {
+      "id": "ruby_steak",
+      "name": "Ruby Steak",
+      "modelType": "generated",
+      "texture": {
+        "filename": "ruby_steak.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVR4nOWSKw7CUBBFTwlUkPARBdKEoBBYfrIrYAFsgIBjPyyBBbCCJgQoH4FBIFFtRVOSiiKKatL3eNQTrpyZe95M3oWfl/atYelGoqrbsS94PgCpcdUdAdAe9AB4nG8ALO5HAaTJ5qyxMp0A8FxvBEgKsmNfK6jWTF/dtky2LZPrcibUAea1DpZuJEpAVof9Lrefe4Ks7Aknz8WJAory0MlzGTaawrDcB3CigMsrVP9Cv1RlXK4rAU4UAHB5hdixrylz8C0DqeQs/LveGhdKA7stfY0AAAAASUVORK5CYII="
+      },
+      "model": null,
+      "maxStackSize": 64,
+      "rarity": "common",
+      "durability": 0,
+      "isFood": true,
+      "nutrition": 6,
+      "saturation": 4.5,
+      "canAlwaysEat": false
+    },
+    {
+      "id": "mystery_item_2",
+      "name": "Mystery Item (no texture)",
+      "modelType": "generated",
+      "texture": null,
+      "model": null,
+      "maxStackSize": 64,
+      "rarity": "common",
+      "durability": 0,
+      "isFood": false,
+      "nutrition": 4,
+      "saturation": 1.2,
+      "canAlwaysEat": false
+    }
+  ],
+  "recipes": [
+    {
+      "id": "ruby_block",
+      "name": "Block of Ruby",
+      "type": "shaped",
+      "result": "crucible_test:ruby_block",
+      "resultCount": 1,
+      "pattern": [
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby"
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_wand",
+      "name": "Ruby Wand",
+      "type": "shaped",
+      "result": "crucible_test:ruby_wand",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "crucible_test:ruby",
+        "",
+        "minecraft:stick",
+        "",
+        "minecraft:stick",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_helmet",
+      "name": "Ruby Helmet",
+      "type": "shaped",
+      "result": "crucible_test:ruby_helmet",
+      "resultCount": 1,
+      "pattern": [
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "crucible_test:ruby",
+        "",
+        "crucible_test:ruby",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "compass_block",
+      "name": "Compass Block",
+      "type": "shaped",
+      "result": "crucible_test:compass_block",
+      "resultCount": 4,
+      "pattern": [
+        "",
+        "minecraft:redstone",
+        "",
+        "minecraft:redstone",
+        "crucible_test:ruby_block",
+        "minecraft:redstone",
+        "",
+        "minecraft:redstone",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_dust",
+      "name": "Ruby Dust",
+      "type": "shapeless",
+      "result": "crucible_test:ruby_dust",
+      "resultCount": 3,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "crucible_test:ruby",
+        "minecraft:redstone"
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_crate",
+      "name": "Ruby Crate",
+      "type": "shapeless",
+      "result": "crucible_test:ruby_crate",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "minecraft:chest",
+        "crucible_test:ruby"
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_from_smelting",
+      "name": "Ruby (Furnace)",
+      "type": "smelting",
+      "result": "crucible_test:ruby",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "crucible_test:ruby_ore",
+      "experience": 1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_from_blasting",
+      "name": "Ruby (Blast Furnace)",
+      "type": "blasting",
+      "result": "crucible_test:ruby",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "crucible_test:ruby_ore",
+      "experience": 1,
+      "cookingTime": 100,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_steak_from_smoking",
+      "name": "Ruby Steak (Smoker)",
+      "type": "smoking",
+      "result": "crucible_test:ruby_steak",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "minecraft:rotten_flesh",
+      "experience": 0.35,
+      "cookingTime": 100,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_steak_from_campfire",
+      "name": "Ruby Steak (Campfire)",
+      "type": "campfire_cooking",
+      "result": "crucible_test:ruby_steak",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "minecraft:rotten_flesh",
+      "experience": 0.35,
+      "cookingTime": 300,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_coins",
+      "name": "Ruby Coins",
+      "type": "stonecutting",
+      "result": "crucible_test:ruby_coin",
+      "resultCount": 8,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "crucible_test:ruby",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "gravel_from_cobblestone",
+      "name": "Gravel (vanilla result)",
+      "type": "stonecutting",
+      "result": "minecraft:gravel",
+      "resultCount": 2,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "minecraft:cobblestone",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "",
+      "smithBase": "",
+      "smithAddition": "",
+      "smithResult": ""
+    },
+    {
+      "id": "ruby_chestplate",
+      "name": "Ruby Chestplate",
+      "type": "smithing_transform",
+      "result": "",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "minecraft:amethyst_shard",
+      "smithBase": "minecraft:diamond_chestplate",
+      "smithAddition": "crucible_test:ruby",
+      "smithResult": "crucible_test:ruby_chestplate"
+    },
+    {
+      "id": "ruby_horse_armor",
+      "name": "Ruby Horse Armor",
+      "type": "smithing_transform",
+      "result": "",
+      "resultCount": 1,
+      "pattern": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        ""
+      ],
+      "ingredient": "",
+      "experience": 0.1,
+      "cookingTime": 200,
+      "smithTemplate": "minecraft:amethyst_shard",
+      "smithBase": "minecraft:diamond_horse_armor",
+      "smithAddition": "crucible_test:ruby",
+      "smithResult": "crucible_test:ruby_horse_armor"
+    }
+  ],
+  "paintings": [
+    {
+      "id": "tiny_ruby",
+      "name": "Tiny Ruby",
+      "author": "Crucible",
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "filename": "tiny_ruby_1x1.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABEUlEQVR4nGM82Sv3n2EAAQsDAwNDyHTRAbF8TeZrBqYBsRkJjDpg1AED7gAWUjUoPHpIkvoHcvJ45YdOCMB8nsYvx8DAwMBgLCrGwMDAwCBjpIFV/cadhxgYGBgYZkH14QqJwR8CxPqcN9wbhe8PpY3P3WBgYGBgSL9zhoGBATMkBn8IoIOzr19BGOcgFCwkPq/ciqLuCdTnhMDQCYHT3z6gCryG0uewq4eHFAEw+EMAnmqhucGQlQ9FHt2nsFwCC7Hzvz+hmoMGBn8IwAB6SDB8g1CmXAIo6mY8vMXAwEDY5zAwdEIABnCFBAwQ63MYGHohAAMYIYEuTiQYuiEAA6T6GB0MeAiMOmDAHcA40N1zAAUBUQ2CF9COAAAAAElFTkSuQmCC"
+      }
+    },
+    {
+      "id": "ruby_tower",
+      "name": "Ruby Tower",
+      "author": "Crucible",
+      "width": 1,
+      "height": 2,
+      "texture": {
+        "filename": "ruby_tower_1x2.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAACAAAABACAYAAAB7jnWuAAABrUlEQVR4nO2XP0vDQBiHf2lTEJEO4jdw0FUUERSq4Kfo7ijuBUEQFMTNRXARRb+DoG2jIigWBxcFZ8FJkApCBx2K17vkLvenaV7BeyG0zTX3PH1/d6EJdqqj3yCsEAAq0yMk8KjV7goAwMreQq7wg9VrAOgJFAu58ln1BIKAWIC+A+QCxBGEPoIC9S4g7wC5gI+AehuG1DciH8Ef6MC/XwPkAtQRhAPid+4jlGYqeoGst+HXXSRIDM3KJZz/km2dTibO1apPAIDP22ZiTDW/0yLcPEnCVWB+rDy3mCJgGMHGsRy+Nr6vvVbGsIpg/WjCCfxb7zdNjM0vKQQ0HagdinAbMF9xDvtYDNKPLOAA8HbVEObjngv0EcjAD50PTJXKVhKvlw1gufveuAMqOP/qUtpt+FKvS8/3A5ULxBbH87kcrIK7RAEIEQTssIWbjKlK6MDj2UXql00Atp1gHcgCblr8XEY3YFu4TUxaAddfrlqo8UoV6Lft/PWquZQCg8rcSCAvuFQgS7hJCQJ5wwUBCrggQFVewAt4AS/gBbyAF2APJrvbw3QCUatNAgeAH6ZtjghF3IUsAAAAAElFTkSuQmCC"
+      }
+    },
+    {
+      "id": "ruby_valley",
+      "name": "Ruby Valley (no author)",
+      "author": "",
+      "width": 2,
+      "height": 1,
+      "texture": {
+        "filename": "ruby_valley_2x1.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACEElEQVR4nO2ZwUoCQRjH/+pqEeGhS7cuXlKCkLqa1SNEEPQCSRFeeoaC8BJS6AsEQvgItioIgiGB1CUv3ToJkhAI1UFmndWZ3Zl1cajdHyys68x8/+//7XwDGrg+XvmBh9EAIL21rFqHEqpPnyMDAODsLqVSy9y5Pa0DwNiASEiZFqUYBiyEAip1KIN6A7xuQFClDHX4bwC58XuAw1Mg2qmjv/F3j1DHW2DxuWbcRzt1fG3uSM0vlhMAgGysgJtuBgBwcvAitYYbOGqCwXZt6hkx5Dtpb0T+IYFsrGB8JiYUywmcH8qZEGzXhGLykOoBw1ZVSFB4O839PleKm5InkGf5bgYXR69SWuxiWmHUPRIKWF4iydPieGuwkqfJxgrIleLSWoatKjcu62IYwL4GTR2Dpi6cPIHMo9dh0R72mSZc3q870kLHtMqJwG2CH/VH8Wwt6DX4gknytAnJcBTAeEuspvak9fQaujGPhrUGswe86xWTSCLKTViVp5+TmE4LQeat7e4DMOdEYzoF3irmQVYVmgVe8rwxs8TkJU4wegAveZYwkQR4OJlLYs4Sl6dBsxsgsohohdxIYHKLOJ1PmDLAaYUIPGFuVU8mpogGzW6ALKwKuZ08L+ZkXN4YGs1ugBui5olsAZg94D8gWgCP/g40xjdAtQDV+AaoFqAazxtgHIO5qyWVOpShAaN/Sb3KL/sY8zaHxvK/AAAAAElFTkSuQmCC"
+      }
+    },
+    {
+      "id": "ruby_sunset",
+      "name": "Ruby Sunset",
+      "author": "Crucible",
+      "width": 4,
+      "height": 3,
+      "texture": {
+        "filename": "ruby_sunset_4x3.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAIAAAABgCAYAAADVenpJAAAE60lEQVR4nO2c30sUURTHz6oR/aaihwh88SV9q+i36Fr0B/TzoR4jKqKkf6GHCgnEJDSitygoq9d+rTuT2g/FDBGLIJFAJEIiNUSC6mGZ9e64c2fmzv3lnPOBhd3ZnXvPPd/vOfeiq5mWkxv+AYGWKgCAxh2rTcdBGMAdnC0YAADg9M16k7EQmrl7qRcAYMEAFRljsRAGIQMghzEAOQAj1AGQQwZADhkAOWQA5NAhEDnUAZBTNEAlGQAl1AGQQwZADh0CkUMdADkLBjAZBWEM6gDIIQMghw6ByKEOgBwyAHLIAMhhfhdADsAIdQDkkAGQQwZADhkAOeh+EHTnaV3oZ84cHtUQiR2g6AC3n4SLzsKa5OyRdJsh1QboeBxP+HJ45jl/NJ1GSK0BbnUlF5+l43EdXDiWPhOk7vsA7ZKFZ/FMdTFFRrD/EPjBBdjeGOmjbY9qFQdToL2rDpqPf9Iyl2qs3QL+DrrF51Fia32oR3yPtke1cPnE0jdBsfNXZux5sOIDFF7zPq9bfI/Wh7Whsdn68LCqA8wPuIHv2RAfS3NNZ/G5bbGxzA+4sHxn8BZqjQHm+oPFBwiO7/oD/dXPig9QSPKKXdHOKbpg88nT1vgh8Pd7J9Ln5vpdWLU7W3Lt6v2t8gPi4BeexaZDtD+n5XLnYawDzLxzYt9jskvxxAcoJH3NnqyeYALg5TQod0YM8OutI3TfzDsH1u3NAgDAlXt6qj9MeBaTBg3LqRUG+PnGSTyGriTHEd7DhAGi5vTXWwfW78suuq7NAFN9jpRxdCRZRHyAghgb92flBhOASD7L5U75IfBHb17qeFN9DrR9PSd1TA9R4Vl0HAZFczrV58Cm+qaSa8o6wPceucKrRob4AGo7lIyc+uNTYoDJ10tH/KTCD/2Zhm3L1hZff+/Jw+aGJs4dYsjKqVIDTLh6hG+u6Uy8Dcio+KE/02Wvyywm2TmdfJ2HLY0LBpX2dwHfnO6y1/0VYgOyxfevccLNQ3X2QKLxg/IpA1brxN8HGOcEGlQhppC1z0dZV5LvV7A5VVFAFeWeV2TiPcad7sjiqzBCXDFVi++/Hjef5XKqqoDYOYQMMJbntyedld9Q3cJ9v7mmU2vle4zluxPlVHUBecQ6BH7Jhe9LvAqR3cp44ssS3SOKCP41iuZUZwExHSDDfSQRXwXsXH4jmBC/HGH5jCO+qtyGdoDRl7lIA4lUiChBc8kWnjdXFD6/ykHdoYOLrgfl1MShOdAAIy+iCQ9grvJZGqpbpG8xIuvibQO8nOouoFOwshCfd5E9kCw18W2ea+RFLjSnJtdVYoDh5zkYfq5WfNHFRq0QGSQdx38/L6emTV00wMdn0YUPGkwVNFeye3j3Cf3ASnaFqJwrDhjnim0AWwKXeU+S+0TGs6mAYhnAdvFprvhzRTYA1gqRGYdt4gNENICNgWOfS1YBhRoAe4XImMfmdXENYHPgScaz7XsKosgooKqgN3RWiE7SIr4f4V9YyRzMNkxuMbpIusUsMkAakwSQ3nUlpWQLSGOS0rgmmRQ7ACUKJ2n552CEIGQA5JABkEMGQA4ZADlkAOSQAZBDBkAOGQA5ZADkkAGQQwZADhkAOWQA5JABkEMGQA4ZADlkAOSQAZBDBkAOGQA5ZADkkAGQU/zDkBvXVpqMgzBEFQCAOzhrOg7CEP8B6BFEPGF3JkUAAAAASUVORK5CYII="
+      }
+    },
+    {
+      "id": "grand_ruby",
+      "name": "Grand Ruby",
+      "author": "Crucible",
+      "width": 4,
+      "height": 4,
+      "texture": {
+        "filename": "grand_ruby_4x4.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFkklEQVR4nO2dTWgdVRTHzwsRRMSFuHKhiyDkBTciuFFateDeL8SCG0H8QAy4EVyJ4FcNxWjRiOBKrbFRl8a273XGNhJrqhFKLFQFi1iUFiE8oRhEF2Xem0xm3syde+7n+f9goEknM+fe/3/OOffdIens23vtfwTEMklEtPvWq13HARyQnhpcNgAR0aNv3uEyFmCZ9585QUQ0MkCn4ywW4JChASZcRgGcgQwgnFEGgAFEMsoABAdIBBlAODCAcNAECgfLQOEgAwgn1wPAARLJLQOBRLAKEA4MIByUAOEgAwgHy0DhYBkoHPQAwkEPIBz0AMLBZpBwUAKEkysBcIBEUAKEgyZQOOgBhIMMIBz0AMLBXoBwUAKEgxIgHGQA4WAZKBxkAOGgBxCOuM2g9z6fqT3nsXs3LETiB9H3AO9+Vi94kaJJHr8vXkNEWwLeaSF8FZmJnozQCNE1gW9/yid8kcxUT90fjxGiKQEHlswJXyQz2dMPhG+EYebvBHzYFD/PgaUZ52Nve2QEvxk0f6jr9P5vLc3Q7IM/Oo1Bh1EG6IR3uBY/Y/5Q1/lcqB4ZwfYA+xf9ED/jjU+69OxD4WWCifw/Qjl8Ez9j/2KXfaz/rqVG5jAjuBIwVxB/dmpBVzdW5hZ5ysHWWkpbaykRoQQMee3gSHzfhM/z+sddeu7h9uXg0sl029f/fJvSlbft1g2rlKCWgRlF8X00Q5vxXTqZ7hBf53pN5jKYZeDLH017KXQVrx7s0vN7zzQ+/+9vkrH/b0qfYD4KDkn8jCZzOlhN2K7VBu9XAYPVpPEk+cZLH06zjWuwmshaBWyuJrSpMEG+ZoiqsXFdK8pVwF9fJ65DYOPFD6bphUcu9wK64zKhkVcGuLiSuA7BCBMdnrEZNYDrPxlzYeWY0/ubgrM0XVxJ6Lrb72K7HpEHGeDPE3zCz04t0PzPT7BdTxcTfQm3Ts6WgX8cj/OJJzLbkHLr5OSdwPMQvzXcOlnNAL9/Fa/wRHaWouePH6Prd/H1AdZ6gN9SO+K76ANMCv/91ibdcsU1277HqZXxvYBzSd/IdX3BtPhlcGpl7HcF/9pQ+DKHh4DpdJ8XvzhH55I+3Xjn3Sz3Ge0FdPgOFfFNYFocm+JXoatRBmsT+Eu/ebof53BfsdHkNX0ouKoA225gW/Fds+uGfY3O80l8Ir7dQO0McLan1uSFJr6tXca6eSlmyZ/6fbppj34f0LoHONvrey1+nXB58cuMMDu14I34VbSt/3ndWm0GnTnaUw5W1eEmqXvybb5boPNQqG7glemm9EHQxhF14YnCSfu2XypRnZfiQ6LygVCVdo0NcPowxOeEY142jvTo5nv2jD2nTrfaV8JOH+5ZE5/bLHlR69K+TaNy3ktXt8rdwB++bCd6RihPvm1052VHGSg5R0W70mXg+jLEN4GJedHVLbcM7ND6cs+5+JyT5LoE2bj2+nJvqF2bWIYG+O6Lo9rB+PTkS4pFRbtiLGwvmEiacBVMxNL2mmU/x2KAmCbcZQkySeW7BaYu7OKaIUy4C8bFomWAUAZpGxuxNL1H3XmtDSBtwpsSWiytDBCSw03em+vnTNA0FmUDhDhIG7iIpeqeqi+WaN/QBYilHNVYGhsgVIdz37vteTZoE0sjA4Q+SFPEEMtk3QkxDNIEvsSiG8fYDODLIInklSBbVGYAXwbpSxwZvsWjS2kGiG2QXMQ4LzsMEOMgOYh1XraVgFgHqUPsczLMALEPFJTD9kIICBMYQDgwgHBgAOHAAMKBAYQDAwgHBhAODCAcGEA4MIBwYADhwADCgQGEAwMIBwYQDgwgHBhAODCAcGAA4cAAwoEBhAMDCAcGEA4MIBwYQDgwgHBgAOHAAMKBAYQz/P0Ac69c5TIO4IhJIqL01MB1HMAR/wOYvj2WQyPzggAAAABJRU5ErkJggg=="
+      }
+    }
+  ],
+  "structures": [
+    {
+      "id": "ruby_hut",
+      "name": "Ruby Hut",
+      "nbt": {
+        "filename": "ruby_hut.nbt",
+        "data": "H4sIAAAAAAAC/6Xay27bRhiG4Zn/FElB0SAHdNVtkF32XndZBF0U2RqUOnYIS6RC0i3aC+udZV/JhiwhIaUXjQFDlviZxDMa/B9leJGSpue/VEP1sXR93TYpvfx3nqyv/yma9gdTerb79v3jPD3bVusyDGWxfzpL9qHalPRmUzdl1VU3w9WqXS7XpR/apqTD4Z+Oh/ttd78q19t11dz1T4HXx0Bb3X199Ifj0arunl5+cXx5WXVdWS/S4reu3ZZuqEs/S3FTrermNsn9dvcru9eb5DfVui/p6RQ/Hk9xu6764yVfnR5o/3rkzFMs1+3qrt/bv8yTbtv+sEJPX5q8H6qhPDwZz2SQEZBRkDGQcZCJM5kM7BnYM7BnYM/AnoE9A7sAuwC7ALsAuwC7ALsAuwK7ArsCuwK7ArsCuwK7AbsBuwG7AbsBuwG7AbsDuwO7A7sDuwO7A7sDewB7AHsAewB7AHsAewB7OszEk0yeyJzaZSIjIKMgYyDjIBNnXHnELhOZU7tOZARkFGQMZE7ttkjaLIdZkvqPb++gZmn+a9sOv1e7W7j082p3q1bvfroedvdzV7f1n+V9PZRN/767X/6dJi4WZxZIwCIKWEQBiyhgEQUsoows4lTmnF1H7DqRySAjIKMgYyDzPzfQ25EN9HgD/bCDrnd3+UPpmjRx1XOraWAnGVhNA6tpYDUNrKaBnWTA7sDuwO7A7sDuwO7ft5Pejeyk8vm+3m5KMzxupk9lvSlDmrjuufUMUGsBai1ArQWotQC1FqDWAtRaOtzqg8ylShdQ6fKV3ScyBs7jIHOp0gVUuoBKF1DpAipdQKXLhRmSR+xjLSugiQU0sYAmFtDEAppYQBMLaGIBTSygiQU0sYAmFtDEl+wK7AbedwN2A3YDdgN2A3YDdgd2B3YHdgd2B3YHdgf2AHM+wJwPMOcDzPkAcz7AnA8w59PhEWQudZyCjlPwsVVBxynoOAUdp6DjFHScgo5T0HEKOk5BxynoOAUdp6DjFHScgo5T0HEKOk5Bx12yK7ArsCuwK7ArsCuwG7AbsBuwG7AbsBuwG7A7sDuwO7A7sDuwO7A7sAeY8wHmfIA5H2DOB5jzAeZ8gDmfDn+6B5kMMgIyCjIGMg4ylzrukj0Dewb2DOwZ2DOwZ2AXYBdgF2AXYBdgF2AXYFdgV2BXYNcRe0xkDJzHQeac3YDdgN2A3cD7bsBuwG7A7sDuwO7A7sDuwO7A7sAewB7AHsAewB7AHsAeE/ZZaYZ6/+88j1XwH7FGWwWsJAAA"
+      },
+      "step": "surface_structures",
+      "terrainAdaptation": "beard_thin",
+      "startHeight": -1,
+      "projectedStart": "world_surface_worldgen",
+      "spacing": 12,
+      "separation": 4,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "minecraft:snowy_plains",
+        "#minecraft:is_forest",
+        "#minecraft:is_taiga"
+      ]
+    },
+    {
+      "id": "ruby_vault",
+      "name": "Ruby Vault",
+      "nbt": {
+        "filename": "ruby_vault.nbt",
+        "data": "H4sIAAAAAAAC/63cy2olZRSG4b/W9/2HRAQRHSgOBUeSuWOHIg7Eaagk1UnR+2RVRdAL85K8Dne6zQHde+eFtqFJd7KSTT+rCO/KoM9TUvro+37pfxmmedxuUvr0z7PkefxjUHr4YEpn+9/l4e1Zqrt+NSzLcL7/a23JP/brIX21HjfD9dS/Wb7bbVfjfDfcXN4Mw25e9cuQHqc+e5663a5uLq9W2+u3Tx/98vmjT596eTWN12/np5mPn2f6cXp69yfP777qp2lYnafzn6btbpiWcZhbKm/663Fzm+J+t/+U/fs3Kb/pV/OQnr7EF4defRlXw/OLf/48Mt9N2+16Nd7eLXub8u4fMu9Fur/Oknbb+dHt6ZdSnpcHi/RO89BMB2YCzAjMGMxkMFPATAUz7cRMBww7YNgBww4YdsCwA4YdMOyAYQcMAxgGMAxgGMAwgGEAwwCGAQwDGAoYChgKGAoYChgKGAoYChgKGBoYGhgaGBoYGhgaGBoYGhgaGGZgmIFhBoYZGGZgmIFhBoYZGGZgWIBhAYYFGBZgWIBhAYYFGBZgWIBhBYYVGFZgWIFhBYYVGFZgWIFhBYYNGDZg2IBhA4YNGDZg2IBhA4YNGKbHBnox0x2ZeWkYR2YCzAjMGMxkMFPATAUz7YRPd8Awjsy8NNSRmQAzAjMGMxnMFDDz0tDnSZurpaUYb/57XbZ09sN2u/zcX62G9PX1dH897v90uQzz/rAdfxsuxmVYzxfT/dXvl3f9ej1M6chrthPeAXYSYCcBdhJgJwF2EmAnAXYSB3ZybOaUoYChgKGAoYChgKGAoYChPuy5/ubAc/3+5xwX19v1rp/nf35+c+RlT63FYC0GazFYi8FaDNZisBaDtRg82gaGGRhmYJiBYQaGGRhmYJiBYf6wR/vbA4/28Ov9uFsPm+Wfb9vbaR4u+2m9ndKRFz+1nAKWU8ByClhOAcspYDkFLKeA5RTwgBdgWIFhBYYVGFZgWIFhBYYVGNb//3v3rh83y7i5nS9up35zc/nwmKcjL3tqLQ3kdgO53UBuN5DbDeR2A7ndQG43kNsN5HZ6/JEjmHntZAlwsgQ4WQKcLAFOlgAnS4CTJcDJEuBkCXCyBDhZApwsAU6WACdLgJMlXvkW2x0wPHQ+BDgxApwYAU6MACdGgBMjwIkR4MQIcGIEODECnBgBTowAJ0aAEyPAiRHgxAhwYrxmKGBoYGhgaGBoYGhgaGBoYGhgaGCYgWEGhhkYZmCYgWEGhhkYZmCYgWEBhgUYFmBYgGEBhgUYFmBYgGEBhhUYVmBYgWEFhhUYVmBYgWEFhhUYNtCHDfRhA33YQB820IcN9GEDfdhAHzbQh+nxLZh5rbEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGlugsQUaW6CxBRpboLEFGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26CxDRrboLENGtugsQ0a26Cx878M85GZDswEmBGYMZjJYKaAmQpm2omZDhh2wLADhh0w7IBhBww7YNgBww4YBjAMYBjAMIBhAMMAhgEMAxgGMBQwFDAUMBQwFDAUMBQwFDAUMDQwNDA0MDQw9AHDcmQmg69TwEwFM6cMMzDMwDADwwwMM3gOMzDMwDADwwwMCzAswLAAwwIMCzAswLAAwwIMCzCswLACwwoMKzCswLACwwoMKzCswLABwwYMGzBswLABwwYMGzBswLAdMWzDZhkf/nuY9wn5N36WudEGRwAA"
+      },
+      "step": "underground_structures",
+      "terrainAdaptation": "encapsulate",
+      "startHeight": -40,
+      "projectedStart": "motion_blocking_no_leaves",
+      "spacing": 16,
+      "separation": 6,
+      "biomes": [
+        "#minecraft:is_overworld"
+      ]
+    },
+    {
+      "id": "sunken_shrine",
+      "name": "Sunken Shrine",
+      "nbt": {
+        "filename": "sunken_shrine.nbt",
+        "data": "H4sIAAAAAAAC/6WXwY7TMBCGxzPTbhOEQAgOiBvivnfOHBHigLhGTuqurE2TyHaR4MF4PtJdmkRskv4Slao0zhfnqz3/VM2JhJ59ssl+dyH6tiF69Tsjjf6XEzpfJNr0bz0fM7rpbO1Scnl/erMj/WKPjt4efeOqYA/p496G+6ILPh5t6AfpgrwZkehsUdsmudAMl9+Nl8ebizL46j4O0PMRsj4Mwy/H4dKG4Oqc8q+h7VxI3sUdbQ+28s0d8anrb+nHG9ocbB0dDVO8GKe4q20cH/l6zosy2pZ126udV2GfkXRtvKzV8BLaxGSTeziZZwzAMMAIwOgKYwBnAzgbwNkAzgZwZsCZAWcGnBlwZsBZAGcBnAVwFsBZAGcFnBVwVsBZAWcFnOlSQxPGLDBTZ15gGGAEYHTFx8w48wIzdZYFhgFm6qw5SVOmHbHfP22pO8o+t236Zsva0fsqnCrffyqSi33H9D/crU/uGG/DqfxZVK1vaOGJuvLteGYFZIExAMMAIwCz5izArgngLICz/N+ufZjZtcdfsb/bFh6mnH/m2hookDYF0qZA2hRImwJpo0vHBphrHYL/cd4sMALMc61DMNAhGOgQDHQIvpIPM+M8l2kGMs1AphnINAOZZiDTDGSagUwzkOlrzgI4K1DPCtSzAvWsQD0rUM90OU6Y7QJjAIYBRgBGVxgDOBvA2QDOBnA2gDMDzgw484yzWWAEmGfNWQBnAZwFWGcBnAVwVsBZAWcFnBVw1gXnnWuSP/81fiz5PyABgvoBEAAA"
+      },
+      "step": "surface_structures",
+      "terrainAdaptation": "none",
+      "startHeight": 0,
+      "projectedStart": "ocean_floor_worldgen",
+      "spacing": 10,
+      "separation": 3,
+      "biomes": [
+        "#minecraft:is_ocean"
+      ]
+    }
+  ],
+  "equipmentSets": [
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "defenseHelmet": 4,
+      "defenseChestplate": 9,
+      "defenseLeggings": 7,
+      "defenseBoots": 4,
+      "toughness": 2.5,
+      "knockbackResistance": 0.15,
+      "durability": 640,
+      "textureHelmet": {
+        "filename": "ruby_helmet.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAfklEQVR4nGNgGAUUA0ZsgrZsIv+xiR/+9QZDPYaALZvI/5kqJgwyRhoo4k/O3WBIv3MGwxAmfM7jDffGJ83AwMDAwIJN8OzrVwwM5xgYZJBsP/v6FfEGwID3qiUMDAwMDDNVTHCqwekFmH8P/3rDmH7nDGkGzPr4iCixUQABAJR3KE4JUuaKAAAAAElFTkSuQmCC"
+      },
+      "textureChestplate": {
+        "filename": "ruby_chestplate.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtUlEQVR4nGNgGPKAEZljyybyH8Y+/OsNUXJM6CbOVDFh2BoWg6LBlk3k/9awGIaZKiYYLsAwAAZghsA04wIs6AJnX79iYDjHwCBjpMGArPHJuRsQOUIuOP3tA8PZ168Ynpy7wcDAwMDAG+4NN/j0tw/4DTj86w3j+d+fUBR8XrkVzj7/+xNG4GJ4AR3AXIILYDXg9LcPDAyvGRgYzkH4uJxP0AXYAg0dMGITRE4DyADd/8MEAAAahU1PHfLTswAAAABJRU5ErkJggg=="
+      },
+      "textureLeggings": {
+        "filename": "ruby_leggings.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR4nGNgGPKAEV3Alk3kPz4Nh3+9QdHDgk3RTBUTBhkjDRSxJ+duMKTfOYOhlokYZz45d4Ph7OtXWOWwuuDs61cMDOcY4DbOVDEhxh4IsGUT+X9Ny+M/clhgE4MBoryAD2A1AJt/cYUBVgNOf/tAlBhOA87//kSU2CiAAABHfi+0Aih5WwAAAABJRU5ErkJggg=="
+      },
+      "textureBoots": {
+        "filename": "ruby_boots.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbUlEQVR4nGNgGAUDDxjRBWzZRP7D2Id/vWHEJQYDTNhMnaliQpQYTgNIAVgNOPv6FVFiGAbYson8x+VUBgaIN5DDg4GBgYEFm02nv33A0Hz62wcGhteYhmIYMOvjI6y2n//9ieH8x084XTeEAQCfmySQjg1A5QAAAABJRU5ErkJggg=="
+      },
+      "textureHumanoid": {
+        "filename": "ruby_humanoid.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACS0lEQVR4nO1YsU7DMBC9VN2Q2FoJiQExdqra3wFWOiE+BTGVlfIDSAwgNkaqdqwQA1IlpmapkGCkDOD0Ynx+dt3gpOItTWzncr7mPd9dQgAnW/sL2/z5+0uCbJQZ0Pm3g1NrALavziodgDpa8Dp+yq5H6Yy6jWb2uwmAASD63jgRZZtWv2q8yoAB6E+fs+vhdF6kL1HwrwFogdIA/XNXWlB11NCCUToTNWAThDBB53zRiJ1HJIjjRSO2htT5Oa/Az3kT9/k6fcw2x/MI6bm/Rt0kZLpjh+l4+S+ly/FBo5N9PXxTUgD5HNeWmHDSAImn69CPSmiAxNN16EdpNGCVPP/67oGIfucEpnsFnSqxUQtxiG9MyhG4XRXcsmyeyCEV1nmOOBuqC6H2fTXFuxZAnA3VhVD7vpoCawGJ5xL02sF2LKp5Ne6iPcof/mwInPoBRMzB1GOtAaZAcI1wgW47RE+Cj6DYtQQC0oTgAMSuJRCQJjhTQIKpX9BtNOmm/Zhbt3O/J+qIniKrMWXX55P3PWKDA2ArlnrHLSIi6l9MYA/BlFPo70CiZ3wH0KzgAAw/5vn7n77hbju/jvcWoU2h94h6kqv0LAvTgP7nZe6+VzsKfdVKQBqQ8JJW56DERxtfuS3+jAl6foC4buotIL9ak1u7CJoKFd2oSVSkREea1zfis2FToWYTOx8hjN4TLBowDyj7OR4KmAdIfX8F2yfMr11zfYn3Uj9CopLOeVtf0oZk0OgspIelBiZy3IXzLg1S1KuQ7HE/cv1MA74ANbDc0u79P8gAAAAASUVORK5CYII="
+      },
+      "textureHumanoidLeggings": {
+        "filename": "ruby_humanoid_leggings.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAABSElEQVR4nGNgGAWjYBSMglEwCkbBKBgFo2AUjIJRMApGwUgDjOgCedxK//FpmPT1HoaeoQwwPPMppgBvAPAtmTCsAoAFXeDJuRsMDAwMDGdfv2JgYGBgMBYVg7OHI8AIAAYGiOeNRcVQxOD81zR3E10BI6E8TwgM9TKBkVCeJwSGepnAgp7nGRgQ+R6W7PHJDXXAxMCAWuDB+OieR+efff1qWBSOo2XAaBmAVAYg52tcZQADw/BqG8DbAciFGy4PI8vBAmcxg9F/bGUHjI9NP67yBRnA1Gld20HTFEZxGYALyPh/QOE/2ShAljm0LmMoLgNwgRn/FjFkpGtB2DOvMWQwxZFlDq3LGMbFokYYAYAtqePKAjA5dLXPXR+gmCm5WwHDclxlCXJWoXUWYMGWP3E1dHDlX5geZM/4XDBD1SyKqR9XmUFPAABy5sMph60MEAAAAABJRU5ErkJggg=="
+      },
+      "includeHorseArmor": true,
+      "textureHorseArmorItem": {
+        "filename": "ruby_horse_armor.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVR4nGNgGFnAlk3kvy2byH+yNV/T8vj/KaYAxRAmYjXPVDFhkDHSwJBjQVaEywCY5ifnbjAwMDAwpPHLMTB8ZPh/+NcbRhZCNqADrWs7GLF64ezrV3AbYODJuRtwMRi9WNToPwMDA8PhX28YUbxw+tsHBobXDAwM5zBt3bjzEAOKOiTAgqaW4ezrVwyzPj5CETNk5WMw5RJgYGBgYDj/+xPcdhQDWrZJMTAwMDB4u95AUQAF/1vWQORnuaJKMDIwoMYAFs0MxKoZogAAhbpTrS4iBJEAAAAASUVORK5CYII="
+      },
+      "textureHorseArmorModel": {
+        "filename": "ruby_horse_body.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACxklEQVR4nO1aO04DQQz1Rtsh0SUHoEyZXCKH4AyIoyCuABegpKWHMqKiooIOiTo0WDhv/VsUrSaKX8PujNf2TNbP9ixEhUKhUCgUCoVCoXCC6L4ur3dTGDq/v+mmsDMW/fvLKz1/fhAR0Xq+MAWlDF/LZ+SYhKezBfS4eG8h1py1IZHOFtBdnV1MEgK3329NhkBxwMPjExH9veLyVZfxi680zqG8HG8ZPS9YLh5jdz1fDOYYlvxgUz6nWM54FAcUBwgOILJjXbvG9OeFUavo+cJyGhcg5azYb734kSgOOBQHtBrjEQYcQBTHrVUrHCNmRHofwLkf453l5DOtE52Hg3FAqzEeoTiAOYDhxXfU9h4jenlj1fkY4zhWHHDEmKwXaBXd3Xy1i+p9ayxqoS09aEuO8bPeuaPXb4yRJSKaSSc80tMaH0smc34Y8YhGrBbx4sbyvGeD54sDTp0D9r4LIKIU6B2FyXt8JjpfjI7WvbY7StmIbrvc7KQx7+DDIjNpTNOVOS/wNgVtRY2b9cNpvhUHnDoHuHUAw4tRbV6OjYlVa3wMD2We2wuB7XKz8xoabyNwTM5lPpJ43xpQDm1G+iIeYhQHFAfMV3sbkM27mdTocYv2elp+WLLRtwcvPPmZAQdYNb+2Gd7CPIei3P0fuWix1kFPcUBxwC8HePkUx6P0YpW/UchYvQTqYXh9vsUXKNtj7GTqdM1AlG8R2jzaifRrc5af8r44QKA4QPYCDO91y8hEfURUF1jI9CFRmsSwm2kGtQ3JFBssF20GOqmNs67ItpRHO5o/6HNxQHEA9AJE+TqdkcnHY/K91Jltaz0Zr3YYcADGI8aoVKT9RR2aI1Kv5rC1+Zo/0ifth5HXmt7igOIAOBMkytXRmXwd1RGoP9uKa2NRvSHHpa29/xNEZ7GO1sa8ZscrsDJEqslaNQZuirYuzbcfW3Px4Fdkn34AAAAASUVORK5CYII="
+      },
+      "horseArmorValue": 13
+    },
+    {
+      "id": "mystery",
+      "name": "Mystery (no textures)",
+      "defenseHelmet": 2,
+      "defenseChestplate": 6,
+      "defenseLeggings": 5,
+      "defenseBoots": 2,
+      "toughness": 0,
+      "knockbackResistance": 0,
+      "durability": 250,
+      "textureHelmet": null,
+      "textureChestplate": null,
+      "textureLeggings": null,
+      "textureBoots": null,
+      "textureHumanoid": null,
+      "textureHumanoidLeggings": null,
+      "includeHorseArmor": false,
+      "textureHorseArmorItem": null,
+      "textureHorseArmorModel": null,
+      "horseArmorValue": 5
+    }
+  ]
+}
