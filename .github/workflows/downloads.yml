@@ -49,6 +49,21 @@ jobs:
         run: |
           cd dist/Crucible/_internal
           rm libstdc++.so.6 libgcc_s.so.1 libgbm.so.1 libfontconfig.so.1 libfreetype.so.6
+      - name: Add the licenses of Crucible and the libraries in it
+        shell: python
+        run: |
+          import shutil
+          from importlib.metadata import distributions
+          from pathlib import Path
+
+          app = Path("dist/Crucible")
+          shutil.copy("LICENSE", app)
+          for library in distributions():
+              for file in library.files or []:
+                  if ".dist-info" in file.parts[0] and file.name.upper().startswith(("LICENSE", "COPYING", "NOTICE")):
+                      target = app / "licenses" / library.name / file.name
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy(file.locate(), target)
       - name: Pack it into one file
         run: ${{ matrix.pack }}
       - uses: actions/upload-artifact@v7
