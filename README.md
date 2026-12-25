@@ -160,3 +160,17 @@ The `write_*` methods refuse to write the same path twice.
 command as a string.
 
 Restart the server after editing a generator.
+
+## License
+
+Copyright (C) 2026 JoelDaDev
+
+Crucible is free software under the GNU Affero General Public License, version 3 or later. See
+`LICENSE`.
+
+Additional term under section 7(b): versions of Crucible that you share or host must keep the credit
+"Based on Crucible by JoelDaDev" in the README and, if they have an interface, somewhere users can
+see it, such as the About page.
+
+Packs you make with Crucible are yours. You may use, share and sell them however you like, including
+the parts that Crucible generates.
