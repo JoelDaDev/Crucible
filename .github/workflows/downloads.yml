@@ -1,0 +1,54 @@
+name: Downloads
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            install: ".[qt]"
+            pack: tar -czf Crucible-linux.tar.gz -C dist Crucible
+            file: Crucible-linux.tar.gz
+          - os: windows-latest
+            install: "."
+            pack: Compress-Archive -Path dist/Crucible -DestinationPath Crucible-windows.zip
+            file: Crucible-windows.zip
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install the window libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxkbcommon-x11-0
+      - name: Build the frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Install Crucible and PyInstaller
+        run: pip install "${{ matrix.install }}" pyinstaller
+      - name: Build the app
+        run: pyinstaller --noconfirm --windowed --name Crucible --add-data "crucible/static:crucible/static" run_crucible.py
+      - name: Pack it into one file
+        run: ${{ matrix.pack }}
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ matrix.file }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 3

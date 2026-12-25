@@ -5,6 +5,6 @@ __pycache__/
 build/
 dist/
 node_modules/
-# Built by `npm run build` in frontend/
 crucible/static/
 ROADMAP.md
+*.spec
