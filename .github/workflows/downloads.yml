@@ -44,6 +44,11 @@ jobs:
         run: pip install "${{ matrix.install }}" pyinstaller
       - name: Build the app
         run: pyinstaller --noconfirm --windowed --name Crucible --add-data "crucible/static:crucible/static" run_crucible.py
+      - name: Use the system's own graphics and font libraries
+        if: runner.os == 'Linux'
+        run: |
+          cd dist/Crucible/_internal
+          rm libstdc++.so.6 libgcc_s.so.1 libgbm.so.1 libfontconfig.so.1 libfreetype.so.6
       - name: Pack it into one file
         run: ${{ matrix.pack }}
       - uses: actions/upload-artifact@v7
