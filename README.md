@@ -1,170 +1,75 @@
 # Crucible
 
-A visual editor for Minecraft datapacks and resource packs. One Python project that runs as a
-website or as a desktop app.
+**Make Minecraft packs without writing JSON.** Crucible is a free visual editor: fill in a few
+fields, add your textures and export a datapack and a resource pack that run in vanilla Minecraft.
 
-## Setup
+![The Crucible editor, with a list of custom ruby blocks and one of them open](frontend/src/assets/editor.webp)
 
-You need Python 3.12+ and Node.js with npm (Node only builds the frontend).
+## Download
 
-**Linux** (on Arch: `sudo pacman -S python nodejs npm`)
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e '.[qt,dev]'
-cd frontend && npm install && npm run build && cd ..
-```
-
-**Windows** (PowerShell)
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-cd frontend; npm install; npm run build; cd ..
-```
-
-The build goes to `crucible/static/`, which FastAPI serves. Rebuild after frontend changes.
-
-## Website
-
-```bash
-crucible-web
-```
-
-Then open <http://127.0.0.1:7842>. Use `--host` and `--port` to change the address. The server
-keeps no project data: saving and exporting are downloads, loading is a file picker.
-
-## Desktop app
-
-```bash
-crucible-desktop
-```
-
-- **Linux / KDE:** uses the Qt backend, which the `qt` extra installs (PyQt6 and
-  PyQt6-WebEngine, inside the virtual environment). Set `PYWEBVIEW_GUI=gtk` to use GTK instead.
-- **Windows:** uses the WebView2 runtime, which is part of Windows 11 and current Windows 10. The
-  `qt` extra is not needed.
-
-## Game data
-
-The dropdowns use vanilla ID lists, looked up per pack version in this order:
-
-1. `{version}_data.json` in the local folder
-2. a download, which is then kept in that folder
-
-| Variable | Default |
+| | |
 |---|---|
-| `CRUCIBLE_GAMEDATA_DIR` | Linux: `~/.local/share/crucible/gamedata`, Windows: `%LOCALAPPDATA%\crucible\gamedata` |
-| `CRUCIBLE_GAMEDATA_URL` | `https://joeldadev.github.io/Dripstone/data` |
+| **Windows 10 and 11** | [Crucible-windows.zip](https://github.com/JoelDaDev/Crucible/releases/latest/download/Crucible-windows.zip) |
+| **Linux** (Ubuntu 22.04 or newer, and similar) | [Crucible-linux.tar.gz](https://github.com/JoelDaDev/Crucible/releases/latest/download/Crucible-linux.tar.gz) |
 
-Without data everything still works; the dropdowns are then plain text inputs. To refresh the
-lists, delete the files in the folder.
+There is nothing to install. Unpack the whole folder and start **Crucible** inside it.
 
-## Frontend development
+Windows may show "Windows protected your PC", because the app isn't signed. Choose **More info**, then
+**Run anyway**.
 
-Run the backend and the Vite dev server side by side, then open the address Vite prints:
+## What you can make
 
-```bash
-crucible-web
-```
+- **Blocks** with their own textures or models, light, drops and place sounds
+- **Items** with their own look, durability, rarity and food values
+- **Recipes** for crafting, smelting, blasting, smoking, campfires, stonecutting and smithing
+- **Paintings** from 1×1 to 4×4 blocks
+- **Structures** from your own `.nbt` files, placed in the biomes you choose
+- **Armor sets**, with horse armor if you want it
 
-```bash
-cd frontend && npm run dev
-```
+There are also two tools that write potion and styled text commands for you.
 
-Vite forwards `/api` to port 7842. Everything that differs between website and desktop is in
-`frontend/src/platform.js`.
+Before it exports, Crucible checks your project for mistakes, such as an ID that doesn't exist or a
+recipe that clashes with a vanilla one.
 
-## Tests
+## Use your packs
 
-```bash
-pytest
-```
+1. Put the datapack in your world's `datapacks` folder. For a new world, add it on the **More** tab
+   while creating the world.
+2. Put the resource pack in the `resourcepacks` folder and turn it on in the game's options.
+3. Turn on cheats and run one of these. Replace `my_pack` with your project's namespace.
 
-## Checks before export
-
-**Export Pack** first looks for problems (`crucible/checks.py`) and lists them with a link to each
-entry. Errors break something in the game: an ID that doesn't exist, a recipe without a result, a
-texture that isn't a PNG. Many of them stop a world from loading. Warnings are things that work but
-look unintended, such as an item without a texture. You can export anyway, unless a generator
-can't handle the entry.
-
-A recipe that takes the same items as a vanilla one is also a warning. Tags count as the items in
-them, and custom items as flint (`crucible/vanilla_recipes.py`). If two recipes fit, Minecraft uses
-the one whose name comes first in the alphabet, whatever its namespace.
-
-Not checked: block states such as `[axis=x]`, vanilla recipes that depend on an item's data, such as
-repairing tools, and vanilla IDs and tags that the game data has no list for. The app says so if a
-list is missing.
-
-## Using an exported pack
-
-Put the datapack in the world's `datapacks` folder and the resource pack in `resourcepacks`, then
-run one of these (`my_pack` is the namespace):
-
-| Command | Gives |
+| Command | Gives you |
 |---|---|
-| `/function my_pack:give_items` | all custom items |
-| `/function my_pack:give_blocks` | all custom blocks |
-| `/function my_pack:give_equipment` | all armor |
-| `/function my_pack:give_paintings` | all paintings |
+| `/function my_pack:give_items` | all your items |
+| `/function my_pack:give_blocks` | all your blocks |
+| `/function my_pack:give_equipment` | all your armor |
+| `/function my_pack:give_paintings` | all your paintings |
 
-- Custom items are flint with other components. Recipes match ingredients by item type only, so a
-  recipe that uses a custom item also accepts plain flint.
-- An item with durability does not stack, whatever its max stack size says.
-- A set's durability is the chestplate's. The other pieces follow the vanilla ratio 11:16:15:13.
-- Structures and paintings need a world restart; structures only appear in new chunks.
+## Good to know
 
-## Project files
+- Crucible supports Minecraft Java Edition 26.1 to 26.4. Choose the version in the project's details.
+- Custom items are really flint with a new look, so recipes that use one also accept plain flint.
+- Items with durability don't stack.
+- Paintings and structures need a world restart. Structures only appear in newly explored chunks.
+- Settle on your IDs before you play. Items and blocks already in a world keep the old ones.
 
-`formatVersion` in a `.crucible.json` file says how the file is structured. Older files are converted
-when they are loaded, and files from a newer Crucible are refused with a message. When a change to
-`models.py` would break existing files, raise the number and add a conversion in
-`crucible/migrations.py`. A new field with a default doesn't need that.
+To see everything in action, load the [showcase project](examples/showcase).
 
-## Generators
+## Help and feedback
 
-Everything that produces Minecraft output lives in `crucible/generators/`, with a `generate`
-function per file. What several of them need, such as the custom item stacks, is in `common.py`. A
-generator that raises `NotImplementedError` is skipped, and the app says so.
+Found a bug or have an idea? [Open an issue](https://github.com/JoelDaDev/Crucible/issues). If a pack
+doesn't work, attach your `.crucible.json` file.
 
-**New Minecraft versions** go in `Project.version` (`models.py`), `PACK_FORMATS`
-(`generators/base.py`) and `VERSIONS` (`frontend/src/options.js`), plus a data file in Dripstone. If a
-file format changed, check `ctx.data_format`, as `has_26_3_format` in `common.py` does.
+Want to work on Crucible itself? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Pack generators** (`pack.py`, `blocks.py`, `items.py`, `recipes.py`, `paintings.py`,
-`structures.py`, `equipment.py`) get a context `ctx` and, except for `pack.py`, the list of entries.
+## Credits
 
-| Use | For |
-|---|---|
-| `ctx.project`, `ctx.namespace`, `ctx.author` | project details |
-| `ctx.data_format`, `ctx.resource_format` | pack formats as `(major, minor)` |
-| `ctx.data`, `ctx.resources` | the datapack and the resource pack |
+Made by [JoelDaDev](https://github.com/JoelDaDev). Crucible follows mDirt, which was co-created by
+[JustJoshinDev](https://github.com/JustJoshinDev) and used a custom block method by
+[Admin](https://youtube.com/@WASDBuildTeam). The vanilla IDs and recipes come from
+[Dripstone](https://github.com/JoelDaDev/Dripstone).
 
-Write to either pack with a path relative to its root:
-
-| Method | |
-|---|---|
-| `write_json(path, value)` | formatted JSON |
-| `write_text(path, text)` | UTF-8 text |
-| `write_bytes(path, raw)` | raw bytes, such as `block.texture.data` |
-| `append_line(path, line)` | adds a line to a file that several generators share |
-
-The `write_*` methods refuse to write the same path twice.
-
-- `pack` runs first, on every export. The others run in the order above, if they have entries.
-- File fields are `None` or have `.filename` and `.data` (raw bytes, not base64).
-- Fields hidden in the editor keep their values, so check `modelType`, `type`, `isFood` and
-  `includeHorseArmor` before using the fields that depend on them.
-- Any exception other than `NotImplementedError` stops the export. The app shows the generator and
-  the message, and the traceback goes to the server log.
-
-**Tool generators** (`tools/potion.py`, `tools/text.py`) get the form as `data` and return the
-command as a string.
-
-Restart the server after editing a generator.
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 ## License
 

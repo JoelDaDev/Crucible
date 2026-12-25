@@ -66,8 +66,8 @@ onMounted(async () => {
           stop a world from loading.
         </p>
         <p>
-          I first tried to fix that with mDirt. Crucible is the fresh start: it runs in the browser or as
-          an app, and it finds mistakes before Minecraft does.
+          I first tried to fix that with mDirt, short for “making Datapacks is really tedious”. Crucible is
+          the fresh start: it runs in the browser or as an app, and it finds mistakes before Minecraft does.
         </p>
         <p class="signed">JoelDaDev</p>
       </div>
